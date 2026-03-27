@@ -5,7 +5,7 @@ import numpy as np
 import os
 from utils import preprocess_image, is_tire_present, detect_objects_yolo, CBAMLayer, calculate_tire_wear_v2
 
-app = FastAPI(title="Tyre Wear Detection API (V4 - CBAM)")
+app = FastAPI(title="Treadscan API Server")
 
 app.add_middleware(
     CORSMiddleware,

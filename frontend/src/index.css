@@ -13,13 +13,22 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+*, *::before, *::after {
+  cursor: url('./assets/spanner.png') 16 16, auto !important;
+}
+
 body {
   margin: 0;
   display: flex;
   place-items: center;
   min-width: 320px;
   min-height: 100vh;
-  background: radial-gradient(circle at top right, #1e293b, #0f172a);
+  background-color: #0f172a;
+  background-image: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.9)), url('./assets/white_tire_doodles.png');
+  background-blend-mode: normal, screen;
+  background-repeat: repeat;
+  background-size: 400px;
+  background-attachment: fixed;
 }
 
 #root {
@@ -44,13 +53,16 @@ h1 {
   background-clip: text;
   -webkit-text-fill-color: transparent;
   margin-bottom: 0.5rem;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.8));
 }
 
 .subtitle {
-  color: #94a3b8;
-  font-size: 1.1rem;
+  color: #e2e8f0;
+  font-size: 1.15rem;
+  font-weight: 500;
   margin-top: 0;
   margin-bottom: 2rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
 }
 
 .upload-card {
@@ -229,5 +241,22 @@ button:disabled {
   }
   .preview-container {
     gap: 1rem;
+  }
+}
+
+.ripple {
+  position: fixed;
+  border-radius: 50%;
+  background: rgba(56, 189, 248, 0.5);
+  transform: scale(0);
+  animation: ripple-effect 0.6s ease-out;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+@keyframes ripple-effect {
+  to {
+    transform: scale(15);
+    opacity: 0;
   }
 }

@@ -10,9 +10,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['vite.svg'],
       manifest: {
-        name: 'Tyre AI Insight',
-        short_name: 'TyreAI',
-        description: 'Tyre wear and lifespan detector',
+        name: 'Treadscan AI',
+        short_name: 'Treadscan',
+        description: 'Advanced tyre wear and lifespan detector',
         theme_color: '#0f172a',
         icons: [
           {

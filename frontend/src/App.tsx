@@ -21,8 +21,28 @@ function App() {
       e.preventDefault();
       setDeferredPrompt(e);
     };
+    
+    const handleClick = (e: MouseEvent) => {
+      const ripple = document.createElement('div');
+      ripple.className = 'ripple';
+      ripple.style.left = `${e.clientX - 10}px`;
+      ripple.style.top = `${e.clientY - 10}px`;
+      ripple.style.width = '20px';
+      ripple.style.height = '20px';
+      document.body.appendChild(ripple);
+      
+      setTimeout(() => {
+        ripple.remove();
+      }, 600);
+    };
+
     window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
-    return () => window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+    window.addEventListener('mousedown', handleClick);
+    
+    return () => {
+      window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+      window.removeEventListener('mousedown', handleClick);
+    };
   }, []);
 
   const handleInstallClick = async () => {
@@ -42,6 +62,13 @@ function App() {
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0];
+      console.log(`Selected image: ${file.name}, size: ${(file.size / 1024 / 1024).toFixed(2)}MB`);
+      
+      if (file.size > 10 * 1024 * 1024) {
+        setError('Image is too large (max 10MB). Please take a photo with a lower resolution or compress it.');
+        return;
+      }
+
       setSelectedImage(file);
       setPreviewUrl(URL.createObjectURL(file));
       setResult(null);
@@ -102,7 +129,7 @@ function App() {
   return (
     <div className="app-container">
       <div>
-        <h1>Tyre AI Insight</h1>
+        <h1>Treadscan</h1>
         <p className="subtitle">Upload a tyre image to predict wear and remaining lifespan.</p>
         <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap', marginBottom: '2rem' }}>
           {deferredPrompt && (
@@ -138,6 +165,7 @@ function App() {
             
             <div style={{ display: 'flex', gap: '1rem', marginTop: '1rem' }}>
               <button 
+                type="button"
                 onClick={handleUpload} 
                 disabled={isPredicting}
                 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}
@@ -151,6 +179,7 @@ function App() {
               </button>
               
               <button 
+                type="button"
                 onClick={resetState} 
                 disabled={isPredicting}
                 style={{ backgroundColor: 'transparent', border: '1px solid #475569', color: '#fff' }}
@@ -160,8 +189,12 @@ function App() {
             </div>
             
             {error && (
-              <div style={{ color: '#ef4444', marginTop: '1rem', padding: '1rem', background: 'rgba(239, 68, 68, 0.1)', borderRadius: '8px' }}>
-                {error}
+              <div className="error-container" style={{ color: '#ef4444', marginTop: '1rem', padding: '1rem', background: 'rgba(239, 68, 68, 0.1)', borderRadius: '8px' }}>
+                <p style={{ margin: 0, fontWeight: 'bold' }}>Error Encountered:</p>
+                <p style={{ margin: '0.5rem 0 0', fontSize: '0.9rem' }}>{error}</p>
+                <p style={{ margin: '0.5rem 0 0', fontSize: '0.8rem', opacity: 0.8 }}>
+                  Tip: Ensure the backend is running with <code>--host 0.0.0.0</code> and you are on the same network.
+                </p>
               </div>
             )}
           </div>
